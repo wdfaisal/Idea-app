@@ -7,6 +7,7 @@ import { Slider } from "@/components/ui/slider";
 import { ProjectCard } from "@/components/project-card";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { useState } from "react";
+import { Link } from "wouter";
 
 // Import mocked images (reusing existing ones for now, will update with new ones)
 import techThumb from "@assets/generated_images/tech_gadget_invention_thumbnail.png";
