@@ -2,6 +2,7 @@ import { Navbar } from "@/components/navbar";
 import { ProjectCard } from "@/components/project-card";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle, Cpu, Globe, HeartPulse, Leaf, Lightbulb, Users, Wallet } from "lucide-react";
+import { Link } from "wouter";
 
 // Images
 import heroBg from "@assets/generated_images/abstract_innovation_network_hero_background.png";
