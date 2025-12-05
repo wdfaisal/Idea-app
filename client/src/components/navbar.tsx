@@ -27,12 +27,14 @@ export function Navbar() {
           <Link href="/explore">
             <a className="text-sm font-medium text-slate-600 transition-colors hover:text-primary dark:text-slate-300">تصفح المشاريع</a>
           </Link>
+          {/*
           <Link href="/investors">
             <a className="text-sm font-medium text-slate-600 transition-colors hover:text-primary dark:text-slate-300">للمستثمرين</a>
           </Link>
           <Link href="/inventors">
             <a className="text-sm font-medium text-slate-600 transition-colors hover:text-primary dark:text-slate-300">للمخترعين</a>
           </Link>
+          */}
         </div>
 
         {/* Actions */}
@@ -45,12 +47,16 @@ export function Navbar() {
               className="h-9 w-64 rounded-full border border-slate-200 bg-slate-50 pr-9 pl-4 text-sm outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-slate-800 dark:bg-slate-900"
             />
           </div>
-          <Button variant="ghost" size="icon" className="text-slate-600 hover:text-primary">
-            <User className="h-5 w-5" />
-          </Button>
-          <Button className="rounded-full bg-primary px-6 font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary/90">
-            أضف مشروعك
-          </Button>
+          <Link href="/auth">
+            <Button variant="ghost" size="icon" className="text-slate-600 hover:text-primary">
+              <User className="h-5 w-5" />
+            </Button>
+          </Link>
+          <Link href="/start">
+            <Button className="rounded-full bg-primary px-6 font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary/90">
+              أضف مشروعك
+            </Button>
+          </Link>
         </div>
 
         {/* Mobile Menu */}
@@ -66,17 +72,16 @@ export function Navbar() {
                 <Link href="/explore" onClick={() => setIsOpen(false)}>
                   <a className="text-lg font-medium">تصفح المشاريع</a>
                 </Link>
-                <Link href="/investors" onClick={() => setIsOpen(false)}>
-                  <a className="text-lg font-medium">للمستثمرين</a>
-                </Link>
-                <Link href="/inventors" onClick={() => setIsOpen(false)}>
-                  <a className="text-lg font-medium">للمخترعين</a>
+                <Link href="/auth" onClick={() => setIsOpen(false)}>
+                  <a className="text-lg font-medium">تسجيل الدخول</a>
                 </Link>
               </div>
               <div className="h-px w-full bg-slate-200 dark:bg-slate-800" />
-              <Button className="w-full rounded-full bg-primary font-bold text-white">
-                أضف مشروعك
-              </Button>
+              <Link href="/start" onClick={() => setIsOpen(false)}>
+                <Button className="w-full rounded-full bg-primary font-bold text-white">
+                  أضف مشروعك
+                </Button>
+              </Link>
             </div>
           </SheetContent>
         </Sheet>
