@@ -9,6 +9,8 @@ import ExplorePage from "@/pages/explore";
 import ProjectDetailsPage from "@/pages/project-details";
 import AddProjectPage from "@/pages/add-project";
 import AuthPage from "@/pages/auth";
+import InventorProfile from "@/pages/profile-inventor";
+import InvestorProfile from "@/pages/profile-investor";
 
 function Router() {
   return (
@@ -18,6 +20,8 @@ function Router() {
       <Route path="/project/:id" component={ProjectDetailsPage} />
       <Route path="/start" component={AddProjectPage} />
       <Route path="/auth" component={AuthPage} />
+      <Route path="/profile/inventor/:id" component={InventorProfile} />
+      <Route path="/profile/investor/:id" component={InvestorProfile} />
       <Route component={NotFound} />
     </Switch>
   );

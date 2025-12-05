@@ -94,12 +94,16 @@ export default function Home() {
             </p>
             
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Button size="lg" className="h-12 min-w-[160px] rounded-full bg-primary text-lg font-bold shadow-lg shadow-primary/25 hover:bg-primary/90 hover:scale-105 transition-all">
-                ابدأ مشروعك
-              </Button>
-              <Button size="lg" variant="outline" className="h-12 min-w-[160px] rounded-full border-slate-200 bg-white/50 text-lg font-medium backdrop-blur-sm hover:bg-white hover:text-primary dark:border-slate-800 dark:bg-slate-900/50 dark:hover:bg-slate-900">
-                تصفح الأفكار
-              </Button>
+              <Link href="/start">
+                <Button size="lg" className="h-12 min-w-[160px] rounded-full bg-primary text-lg font-bold shadow-lg shadow-primary/25 hover:bg-primary/90 hover:scale-105 transition-all">
+                  ابدأ مشروعك
+                </Button>
+              </Link>
+              <Link href="/explore">
+                <Button size="lg" variant="outline" className="h-12 min-w-[160px] rounded-full border-slate-200 bg-white/50 text-lg font-medium backdrop-blur-sm hover:bg-white hover:text-primary dark:border-slate-800 dark:bg-slate-900/50 dark:hover:bg-slate-900">
+                  تصفح الأفكار
+                </Button>
+              </Link>
             </div>
           </div>
 

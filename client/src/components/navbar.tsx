@@ -47,9 +47,15 @@ export function Navbar() {
               className="h-9 w-64 rounded-full border border-slate-200 bg-slate-50 pr-9 pl-4 text-sm outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-slate-800 dark:bg-slate-900"
             />
           </div>
-          <Link href="/auth">
-            <Button variant="ghost" size="icon" className="text-slate-600 hover:text-primary">
+          <Link href="/profile/inventor/1">
+             <Button variant="ghost" size="icon" className="text-slate-600 hover:text-primary" title="ملف المخترع">
               <User className="h-5 w-5" />
+            </Button>
+          </Link>
+          {/* Demo link for investor profile */}
+          <Link href="/profile/investor/1">
+             <Button variant="ghost" size="icon" className="text-slate-600 hover:text-primary" title="ملف المستثمر">
+              <Briefcase className="h-5 w-5" />
             </Button>
           </Link>
           <Link href="/start">
