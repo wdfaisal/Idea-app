@@ -3,16 +3,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Heart, Share2, TrendingUp } from "lucide-react";
+import type { Project } from "@shared/schema";
 
-interface ProjectCardProps {
-  title: string;
-  description: string;
-  image: string;
-  category: string;
-  author: string;
-  goal: number;
-  raised: number;
-  daysLeft: number;
+interface ProjectCardProps extends Partial<Project> {
+  author?: string;
 }
 
 export function ProjectCard({
@@ -25,14 +19,14 @@ export function ProjectCard({
   raised,
   daysLeft,
 }: ProjectCardProps) {
-  const progress = Math.min((raised / goal) * 100, 100);
+  const progress = Math.min(((raised || 0) / (goal || 1)) * 100, 100);
 
   return (
     <Card className="glass-card group overflow-hidden border-0 bg-white/50 dark:bg-slate-900/50">
       <div className="relative aspect-[4/3] overflow-hidden">
         <img
-          src={image}
-          alt={title}
+          src={image || "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800"}
+          alt={title || "Project"}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <div className="absolute top-4 right-4 flex gap-2">
@@ -65,13 +59,13 @@ export function ProjectCard({
 
         <div className="space-y-2">
           <div className="flex justify-between text-sm">
-            <span className="font-semibold text-slate-900 dark:text-white">${raised.toLocaleString()}</span>
-            <span className="text-slate-500">من ${goal.toLocaleString()}</span>
+            <span className="font-semibold text-slate-900 dark:text-white">{(raised || 0).toLocaleString()} ر.س</span>
+            <span className="text-slate-500">من {(goal || 0).toLocaleString()} ر.س</span>
           </div>
           <Progress value={progress} className="h-2" />
           <div className="flex justify-between text-xs text-slate-500 mt-1">
             <span>{Math.round(progress)}% مكتمل</span>
-            <span>باقي {daysLeft} يوم</span>
+            <span>باقي {daysLeft || 0} يوم</span>
           </div>
         </div>
       </CardContent>
